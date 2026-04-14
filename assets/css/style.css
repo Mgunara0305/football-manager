@@ -1,0 +1,235 @@
+/* FC Manager — Main Stylesheet */
+:root {
+    --green: #1a7a3c;
+    --green-dark: #125a2c;
+    --green-light: #23a052;
+    --accent: #f0b429;
+    --dark: #111827;
+    --dark-2: #1f2937;
+    --dark-3: #374151;
+    --text-muted: #9ca3af;
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --border: #e5e7eb;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--surface-2);
+    color: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Navbar ─────────────────────────────── */
+.navbar {
+    background: var(--dark) !important;
+    border-bottom: 3px solid var(--green);
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--accent) !important;
+    letter-spacing: 1px;
+}
+
+.navbar-brand i { color: var(--green-light); }
+
+.nav-link {
+    color: #d1d5db !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.45rem 0.9rem !important;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: var(--green);
+    color: #fff !important;
+}
+
+/* ── Layout ─────────────────────────────── */
+.main-content {
+    flex: 1;
+    padding: 2rem 1.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.footer {
+    background: var(--dark);
+    border-top: 2px solid var(--dark-3);
+}
+
+/* ── Page header ─────────────────────────── */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.page-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--dark);
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.page-header h1 i { color: var(--green); margin-right: 0.5rem; }
+
+/* ── Stat cards ──────────────────────────── */
+.stat-card {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.green  { background: #dcfce7; color: var(--green); }
+.stat-icon.blue   { background: #dbeafe; color: #2563eb; }
+.stat-icon.yellow { background: #fef9c3; color: #ca8a04; }
+.stat-icon.red    { background: #fee2e2; color: #dc2626; }
+.stat-icon.purple { background: #ede9fe; color: #7c3aed; }
+
+.stat-number { font-size: 2rem; font-weight: 700; line-height: 1; }
+.stat-label  { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+/* ── Cards ───────────────────────────────── */
+.card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.card-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* ── Tables ──────────────────────────────── */
+.table { margin: 0; }
+.table th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+    padding: 0.75rem 1rem;
+}
+.table td { padding: 0.85rem 1rem; vertical-align: middle; }
+.table tbody tr:hover { background: var(--surface-2); }
+
+/* ── Badges ──────────────────────────────── */
+.badge-position {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.pos-gk { background: #fef3c7; color: #92400e; }
+.pos-def { background: #dbeafe; color: #1e40af; }
+.pos-mid { background: #d1fae5; color: #065f46; }
+.pos-fwd { background: #fee2e2; color: #991b1b; }
+
+/* ── Status badges ───────────────────────── */
+.status-active    { background: #dcfce7; color: #166534; }
+.status-inactive  { background: #f3f4f6; color: #6b7280; }
+.status-injured   { background: #fee2e2; color: #991b1b; }
+.status-scheduled { background: #dbeafe; color: #1e40af; }
+.status-completed { background: #dcfce7; color: #166534; }
+.status-cancelled { background: #f3f4f6; color: #6b7280; }
+.status-postponed { background: #fef3c7; color: #92400e; }
+
+/* ── Buttons ─────────────────────────────── */
+.btn-primary {
+    background: var(--green);
+    border-color: var(--green);
+}
+.btn-primary:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+}
+
+.btn-sm { font-size: 0.8rem; }
+
+/* ── Forms ───────────────────────────────── */
+.form-label { font-weight: 500; font-size: 0.875rem; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(26,122,60,0.15);
+}
+
+/* ── Alerts ──────────────────────────────── */
+.alert { border-radius: 10px; border: none; }
+.alert-success { background: #dcfce7; color: #166534; }
+.alert-danger   { background: #fee2e2; color: #991b1b; }
+
+/* ── Player avatar ───────────────────────── */
+.player-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* ── Match card ──────────────────────────── */
+.match-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: box-shadow 0.2s;
+}
+.match-card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+.match-vs { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 1px; }
+
+/* ── Availability ────────────────────────── */
+.avail-available   { color: var(--green); }
+.avail-unavailable { color: #dc2626; }
+.avail-maybe       { color: #ca8a04; }
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 768px) {
+    .main-content { padding: 1rem; }
+    .page-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+}
